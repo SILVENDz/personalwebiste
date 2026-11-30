@@ -11,31 +11,31 @@
     <audio id="song"></audio>
 
     <script>
-    const songs = [
-        "Enjambre - Tercer Tipo.mp3",
-        "Nectar.mp3",
-        "Rosa Nautica.mp3"
-    ]
-    let currentSong = 0;
+        const songs = [
+            "audio//Enjambre - Tercer Tipo.mp3",
+            "audio//Nectar.mp3",
+            "audio//Rosa Nautica.mp3"
+        ];
+        let currentSong = 0;
 
-    const audio = document.getElementById("song")
+        const audio = document.getElementById("song");
 
-    function playNext() {
-    audio.src = songs[currentSong];
-    audio.play();
+        function playNext() {
+            audio.src = songs[currentSong];
+            audio.play().catch(() => {
 
-    currentSong = (currentSong + 1) % songs.length;
-}
+            });
+            currentSong = (currentSong + 1) % songs.length;
+        }
 
-    audio.addEventListener("ended", playNext);
-
-    playNext();
-
-    document.addEventListener("click", function startMusic() {
+        audio.addEventListener("ended", playNext);
         playNext();
 
-    document.removeEventListener("click", startMusic);
-}, { once: true });
+        document.addEventListener("click", function startMusic() {
+            if (audio.paused) {
+                audio.play().catch(() => {});
+            }
+        }, { once: true });
     </script>
 
     <div class="mainContainer">
@@ -46,6 +46,7 @@
                 <li><b>Watching:</b> Saiki K.</li>
                 <li><b>Playing:</b> Nothing!! :c</li>
             </div>
+
             <div class="guestbook">
                 <ul>
                     <li>
@@ -54,19 +55,46 @@
                         </a>
                     </li>
                 </ul>
-                <br>
                 <p>Send me comments, suggest shows, movies, games, books, anything!</p>
             </div>
-            <div class="clickMe">
+            <div class="imageSidebar">
+                <img src="images//superCutePkmn.jpg">
             </div>
+            <div class="fortuneTeller">
+                <h1>Your fortune awaits...</h1>
+                <div id="fortuneButton">
+                    Reveal my Fortune!
+                </div>
+                <textarea id="fortuneOutput" readonly></textarea>
+            </div>
+            <script>
+                const fortunes=[
+                    "You will catch a shiny pokemon in Pokemon GO, but it will be THOSE indistinguishable shinies",
+                    "Cute cats rapidly approaching your location",
+                    "Ao3 and watpad curse awaits you",
+                    "67 pregnant chinise men coming your way",
+                ];
+
+                const button = document.getElementById("fortuneButton");
+                const output = document.getElementById("fortuneOutput");
+
+                button.addEventListener("click", function () {
+                    const randomItem = Math.floor(
+                        Math.random() * fortunes.length);
+
+                    const fortune = fortunes[randomItem];
+
+                    output.value = fortune;
+                });
+
+            </script>
         </div>
         <div class="mediumContainer">
                     <nav class="directories">
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="favorites.html">Favorites</a></li>
-                        <li><a href="portfolio.html">Portfolio</a></li>
-                        <li><a href="existence.html">Remnants</a></li>
+                        <li><a href="favorites.html">Collection</a></li>
+                        <li><a href="portfolio.html">Projects</a></li>
                         <li><a href="dumpster.html">Dumpster</a></li>
                     </ul>
                 </nav>
@@ -82,9 +110,9 @@
                         </div>
                     </marquee>
                 </div>
-                <p class="firstText">"Here lies Eli. You can tell it's him because we put his name on the stone"</p>
+                <p class="firstText">"Here lies [redacted]. You can tell it's him because we put his name on the stone"</p>
                 <div class="introParagraph">
-                    <p>Hello world! My name is Eli, a super awesome sauce dude. I have an infinite list of interests and hobbies, so feel free to look around. This is a piece of my heart that I'd love to share with anyone that happened to 
+                    <p>Hello world! My name is Silvend (not really, I appreciate my anonymity), a super awesome sauce dude. I have an infinite list of interests and hobbies, so feel free to look around. This is a piece of my heart that I'd love to share with anyone that happened to 
                         stumble upon this website.
                     </p>
                 </div>
@@ -95,42 +123,47 @@
             <div class=carousel>
                 <div class="carouselTrack">
                     <div class="carouselContent">
-                        <div class="card"><img src="pkmnPanel1.jpg"></div>
-                        <div class="card"><img src="pkmnPanel2.jpg"></div>
-                        <div class="card"><img src="pkmnPanel3.jpg"></div>
-                        <div class="card"><img src="pkmnPanel4.jpg"></div>
-                        <div class="card"><img src="pkmnPanel5.jpg"></div>
-                        <div class="card"><img src="pkmnPanel7.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel1.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel2.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel3.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel4.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel5.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel7.jpg"></div>
                     </div>
                     <div aria-hidden="true" class="carouselContent">
-                        <div class="card"><img src="pkmnPanel1.jpg"></div>
-                        <div class="card"><img src="pkmnPanel2.jpg"></div>
-                        <div class="card"><img src="pkmnPanel3.jpg"></div>
-                        <div class="card"><img src="pkmnPanel4.jpg"></div>
-                        <div class="card"><img src="pkmnPanel5.jpg"></div>
-                        <div class="card"><img src="pkmnPanel7.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel1.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel2.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel3.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel4.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel5.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel7.jpg"></div>
                     </div>
                     <div aria-hidden="true" class="carouselContent">
-                        <div class="card"><img src="pkmnPanel1.jpg"></div>
-                        <div class="card"><img src="pkmnPanel2.jpg"></div>
-                        <div class="card"><img src="pkmnPanel3.jpg"></div>
-                        <div class="card"><img src="pkmnPanel4.jpg"></div>
-                        <div class="card"><img src="pkmnPanel5.jpg"></div>
-                        <div class="card"><img src="pkmnPanel7.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel1.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel2.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel3.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel4.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel5.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel7.jpg"></div>
                     </div>
                     <div aria-hidden="true" class="carouselContent">
-                        <div class="card"><img src="pkmnPanel1.jpg"></div>
-                        <div class="card"><img src="pkmnPanel2.jpg"></div>
-                        <div class="card"><img src="pkmnPanel3.jpg"></div>
-                        <div class="card"><img src="pkmnPanel4.jpg"></div>
-                        <div class="card"><img src="pkmnPanel5.jpg"></div>
-                        <div class="card"><img src="pkmnPanel7.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel1.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel2.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel3.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel4.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel5.jpg"></div>
+                        <div class="card"><img src="images//pkmnPanel7.jpg"></div>
                     </div>
                 </div>
             </div>
             </div>
         </div>
 
+
+
+</div>
+</body>
+</html>
 
 
 </div>
