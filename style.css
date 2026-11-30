@@ -1,14 +1,14 @@
 @font-face {
     font-family: "PixelateRegular";
-    src: url(Pixelate-Regular.ttf) format(truetype);
+    src: url(fonts//Pixelate-Regular.ttf) format(truetype);
 }
 @font-face{
     font-family:"Pixelta";
-    src: url(Pixelta.ttf) format(truetype);
+    src: url(fonts//Pixelta.ttf) format(truetype);
 }
 @font-face{
     font-family:"Pixelise";
-    src: url(Pixelise.ttf) format(truetype);
+    src: url(fonts//Pixelise.ttf) format(truetype);
 }
 
 body{
@@ -239,13 +239,23 @@ h2{
     background-color: #e6f2f3;
     border-radius: 10px;
     align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
     padding: 10px;
+    box-sizing: border-box;
+}
+
+.leftSideBar div{
+    width: 100%;
+    text-align: center;
 }
 .guestbook{
-    height: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
     border: none;
-    margin: 5px 0;
-    padding: 10px;
+    margin: 0;
+    padding: 5px;
     box-sizing: border-box;
     border-radius: 8px;
     background-color: #9dcfdc;
@@ -344,20 +354,25 @@ to {transform: translateX(-50%);}
 
 .leftSideBar img {
     width: 100%;
-    height: 100;
+    height: auto;
+    display: block;
+    box-sizing: border-box;
     object-fit: cover;
     padding: 5px;
 }
 
 .currentlyDoing{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     background-color: #9dcfdc;
-    align-items: center;
+    align-items: left;
     width: 100%;
     box-sizing: border-box;
     object-fit:fill;
     padding: 5px;
     border-radius: 10px;
-    margin: 5px 0;
+    margin: 0;
     border: 2px dashed;
     border-color:#7ca7b3;
 
@@ -375,23 +390,88 @@ to {transform: translateX(-50%);}
     list-style-type: none;
     font-size: 23px;
     font-family: "Pixelise";
-    text-align: center;
+    text-align: left;
     color: #fff;
     padding:0px;
-    margin: 1px;
+    margin: 0;
+    text-align: left;
 }
 
 .guestbook p{
     color:#7ca7b3;
-    line-height: 0.55;
+    line-height: 0.50;
     letter-spacing: 0px;
-    text-align: justify;
+    text-align: center;
     width: 100%;
     padding: 8px;
-    margin-top: 5px;
-    margin-left: 0px;
-    margin-right: 0px;
+    margin: 0;
+    font-size: 25px;
     object-fit: cover;
     background-color: #d0ebf2;
     box-sizing: border-box;
+}
+
+#fortuneButton {
+    border-radius: 10px;
+    text-align: center;
+    background-color:#a5d4e1;
+    font-family: Pixelise;
+    width: 100%;
+    box-sizing: border-box;
+    height: 35px;
+    border-color: #7ca7b3;
+    border: 2px dashed #7ca7b3;
+    align-items: center ;
+    display: flex;
+    justify-content: center;
+    list-style-type: none;
+    font-size: 20px;
+    padding: 0px;
+    color: #fff;
+    margin: 0px;
+    text-align: center;
+}
+
+#fortuneButton:hover{
+    color:#7ca7b3;
+    background-color: #d0ebf2;
+}
+
+.fortuneTeller{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+.fortuneTeller h1{
+    color:#7ca7b3;
+    font-family: Pixelta;
+    line-height: 0.75;
+    margin: 0;
+    font-size: 30px;
+    text-align: center;
+}
+
+#fortuneOutput{
+    width: 100%;
+    box-sizing: border-box;
+    height: 100px;
+    overflow:hidden;
+    font-family: pixelise;
+    border-color: #7ca7b3;
+    margin: 0;
+    resize: none;
+    font-size: 20px;
+
+}
+
+.imageSidebar{
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0px;
+    border-radius: 10px;
 }
