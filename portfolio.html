@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Silvend's Den</title>
+        <link rel="stylesheet" href="stylePortfolio.css">
+    </head>
+<body>
+    <audio id="song"></audio>
+
+    <script>
+        const songs = [
+            "audio//Enjambre - Tercer Tipo.mp3",
+            "audio//Nectar.mp3",
+            "audio//Rosa Nautica.mp3"
+        ];
+        let currentSong = 0;
+
+        const audio = document.getElementById("song");
+
+        function playNext() {
+            audio.src = songs[currentSong];
+            audio.play().catch(() => {
+
+            });
+            currentSong = (currentSong + 1) % songs.length;
+        }
+
+        audio.addEventListener("ended", playNext);
+        playNext();
+
+        document.addEventListener("click", function startMusic() {
+            if (audio.paused) {
+                audio.play().catch(() => {});
+            }
+        }, { once: true });
+    </script>
+
+    <div class="mainContainer">
+        <div class="leftSideBar">
+            <div class="constructionSection">
+        <h2>Under construction!!!</h2>
+        
+        <div class="newProjects">
+            <div class="LLA">
+            <img src="images//loveLetterArchive.png">
+            <h1><a href="https://phantom.hackclub.com/projects/6150">Love Letter Archive</a></h1>
+            </div>
+            
+            <div class="OA">
+            <img src="images//occultArchive.png">
+            <h1><a href="https://phantom.hackclub.com/projects/251">Occult Archive</a></h1>
+            </div>
+        </div>
+                <h2>Under construction!!!</h2>
+
+
+        </div>
+        </div>
+        
+        <div class="mediumContainer">
+                                <nav class="directories">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="favorites.html">Collection</a></li>
+                        <li><a href="portfolio.html">Projects</a></li>
+                        <li><a href="dumpster.html">Dumpster</a></li>
+                    </ul>
+                </nav>
+        <div class="paragraph">
+            <p>I haven't done much with my life yet, but this website is barely the beginning. One day, I hope to see this page full of projects, each with a little piece of me.</p>
+        </div>
+        <div class="myProjects">
+            <p>Hiya! I'm super locked in for <b>Hack Club</b> right now! I began to self-learn <b>HTML, CSS, Javascript, and Python</b> since the summer of 2025. I'm nowhere near great, but I'm enjoying the direction my life has been heading ever since. (Hack Clubbin' day and night!) </p>
+            <div class="imagesProjects">
+                <div class="sunnySideUP">
+                <img src="images/sunnySideUP.png">
+                <h1><a href="https://silvendz.itch.io/sunny-side-up">Sunny Side UP</a></h1>
+                </div>
+                <div class="matrixDecoder">
+                <img src="images//matrixDecoder.png">
+                <h1><a href="https://silvendz.github.io/matrixencoder/index.html">Matrix Decoder</a></h1>
+                </div>
+            </div>
+            <p>Ignore what I said about anonymity, these projects expose me...</p>
+
+        </div>        
+        </div>
+    </div>
